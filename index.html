@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><title>Pixel Weather</title>
+<style>
+body { background: #1a1a2e; color: #eee; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.weather-card { border: 3px solid #00ff88; padding: 2rem; text-align: center; image-rendering: pixelated; }
+.temp { font-size: 4rem; color: #00ff88; }
+.icon { font-size: 3rem; animation: bounce 1s infinite; }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+canvas { border: 1px solid #333; margin-top: 1rem; }
+</style></head>
+<body>
+<div class="weather-card">
+<div class="icon">☀️</div>
+<div class="temp">24°C</div>
+<p>Clear Sky</p>
+<canvas id="graph" width="200" height="80"></canvas>
+</div>
+<script>
+const ctx = document.getElementById("graph").getContext("2d");
+const data = [18,20,22,24,23,21,19];
+ctx.strokeStyle = "#00ff88";
+ctx.lineWidth = 2;
+ctx.beginPath();
+data.forEach((v,i) => { const x = i*33; const y = 80-(v-15)*8; i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); });
+ctx.stroke();
+</script></body></html>

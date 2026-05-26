@@ -1,0 +1,1 @@
+# Pixel Weather\n\nRetro pixel art weather dashboard with animated sprites.\n\n## Features\n- Pixel art aesthetic\n- Animated weather icons\n- Temperature graph canvas\n- Responsive design\n
